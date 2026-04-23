@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café B'stro by Cusina Ilocana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5efe6;
+      --warm: #e8d5b7;
+      --brown: #6b4226;
+      --dark: #2a1a0e;
+      --gold: #c9883a;
+      --rust: #b85c2a;
+      --text: #3a2512;
+      --light-text: #7a5c3a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(245,239,230,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(107,66,38,0.12);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--brown);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { font-style: italic; color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--light-text);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--brown); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0 2rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,136,58,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 20% 70%, rgba(184,92,42,0.12) 0%, transparent 55%),
+        linear-gradient(160deg, #f5efe6 0%, #eddfc8 50%, #e2cba8 100%);
+    }
+    /* decorative coffee ring */
+    .hero-ring {
+      position: absolute;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      border: 2px solid rgba(107,66,38,0.10);
+      top: 50%; right: 8%;
+      transform: translateY(-50%);
+    }
+    .hero-ring::before {
+      content: '';
+      position: absolute; inset: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,136,58,0.20);
+    }
+    .hero-ring::after {
+      content: '';
+      position: absolute; inset: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,136,58,0.15) 0%, transparent 70%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 620px;
+      animation: fadeUp 1s ease both;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      border: 1px solid var(--gold);
+      padding: 0.35rem 0.9rem;
+      border-radius: 2rem;
+      margin-bottom: 1.6rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.08;
+      color: var(--dark);
+      margin-bottom: 0.3em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--brown);
+      display: block;
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--light-text);
+      line-height: 1.7;
+      margin: 1.4rem 0 2.4rem;
+      max-width: 440px;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--brown);
+      color: var(--cream);
+      text-decoration: none;
+      padding: 0.9rem 2rem;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .hero-cta:hover { background: var(--rust); transform: translateY(-2px); }
+    .hero-cta svg { transition: transform 0.2s; }
+    .hero-cta:hover svg { transform: translateX(3px); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(107,66,38,0.15);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--brown);
+    }
+    .stat-label { font-size: 0.78rem; color: var(--light-text); margin-top: 0.1rem; letter-spacing: 0.05em; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 7rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--dark);
+      line-height: 1.15;
+      margin-bottom: 1.2rem;
+    }
+    .section-desc {
+      font-size: 1rem;
+      color: var(--light-text);
+      line-height: 1.8;
+      max-width: 540px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: white; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-image-placeholder {
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--warm) 0%, #d4b896 100%);
+      border-radius: 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-image-placeholder::before {
+      content: '☕';
+      font-size: 5rem;
+      opacity: 0.3;
+    }
+    .img-label {
+      position: absolute; bottom: 1rem; left: 1rem; right: 1rem;
+      background: rgba(42,26,14,0.6);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      padding: 0.5rem 0.8rem;
+      border-radius: 0.4rem;
+      text-align: center;
+    }
+    .about-features {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+    .feature-card {
+      background: var(--cream);
+      border-radius: 0.75rem;
+      padding: 1.2rem;
+      border: 1px solid rgba(107,66,38,0.08);
+    }
+    .feature-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .feature-title { font-size: 0.85rem; font-weight: 500; color: var(--dark); margin-bottom: 0.2rem; }
+    .feature-text { font-size: 0.78rem; color: var(--light-text); line-height: 1.6; }
+
+    /* ── MENU ── */
+    #menu { background: var(--cream); }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .menu-card {
+      background: white;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      border: 1px solid rgba(107,66,38,0.08);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .menu-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(107,66,38,0.12); }
+    .menu-card-img {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .menu-card-img.coffee { background: linear-gradient(135deg, #c9883a22, #6b422620); }
+    .menu-card-img.food   { background: linear-gradient(135deg, #b85c2a22, #e8d5b720); }
+    .menu-card-img.croffle { background: linear-gradient(135deg, #8b561e22, #f5efe620); }
+    .menu-card-body { padding: 1.2rem 1.4rem 1.6rem; }
+    .menu-card-category {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--dark);
+      margin-bottom: 0.4rem;
+    }
+    .menu-card-desc { font-size: 0.82rem; color: var(--light-text); line-height: 1.6; }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--dark); }
+    #reviews .section-title { color: var(--cream); }
+    #reviews .section-label { color: var(--gold); }
+    .reviews-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+    .rating-big {
+      display: flex; align-items: center; gap: 1.2rem;
+    }
+    .rating-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stars { font-size: 1.4rem; color: var(--gold); letter-spacing: 0.1em; }
+    .rating-meta { font-size: 0.85rem; color: rgba(245,239,230,0.5); margin-top: 0.3rem; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+    .review-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 1rem;
+      padding: 1.6rem;
+      transition: background 0.2s;
+    }
+    .review-card:hover { background: rgba(255,255,255,0.08); }
+    .review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.8rem; }
+    .review-text {
+      font-size: 0.88rem;
+      color: rgba(245,239,230,0.8);
+      line-height: 1.75;
+      margin-bottom: 1.2rem;
+      font-style: italic;
+    }
+    .review-author { font-size: 0.78rem; color: var(--gold); font-weight: 500; }
+    .review-date { font-size: 0.72rem; color: rgba(245,239,230,0.35); margin-top: 0.15rem; }
+
+    /* ── INFO ── */
+    #info { background: white; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .info-block { margin-bottom: 2.5rem; }
+    .info-block-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--dark);
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(107,66,38,0.12);
+    }
+    .info-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+    .info-day { font-size: 0.85rem; color: var(--text); }
+    .info-time { font-size: 0.85rem; color: var(--light-text); }
+    .info-map-placeholder {
+      background: linear-gradient(135deg, var(--warm), #d4b896);
+      border-radius: 1.2rem;
+      aspect-ratio: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.5rem;
+      color: var(--brown);
+      font-size: 0.85rem;
+      border: 1px solid rgba(107,66,38,0.1);
+    }
+    .info-map-placeholder span:first-child { font-size: 2.5rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(245,239,230,0.5);
+      text-align: center;
+      padding: 2.5rem;
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+    footer strong { color: var(--gold); font-weight: 500; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .about-grid, .info-grid { grid-template-columns: 1fr; }
+      .hero-ring { display: none; }
+      .about-features { grid-template-columns: 1fr; }
+      .reviews-header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Café B'stro <span>by Cusina Ilocana</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Über uns</a></li>
+    <li><a href="#menu">Speisekarte</a></li>
+    <li><a href="#reviews">Rezensionen</a></li>
+    <li><a href="#info">Info</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Authentische Ilokanische Küche</div>
+    <h1>Café B'stro
+      <em>by Cusina Ilocana</em>
+    </h1>
+    <p class="hero-sub">Herzlich willkommen – wo jeder Schluck Kaffee und jeder Bissen eine Reise in die Aromen der Ilokanischen Kultur ist.</p>
+    <a href="#menu" class="hero-cta">
+      Speisekarte entdecken
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">5,0</div>
+        <div class="stat-label">Google Bewertung</div>
+      </div>
+      <div>
+        <div class="stat-num">9</div>
+        <div class="stat-label">Rezensionen</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Zufriedene Gäste</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-image-placeholder">
+        <div class="img-label">📷 Foto folgt</div>
+      </div>
+      <div>
+        <p class="section-label">Unsere Geschichte</p>
+        <h2 class="section-title">Wärme, Geschmack & Herzlichkeit</h2>
+        <p class="section-desc">
+          Das Café B'stro by Cusina Ilocana vereint philippinische Gastfreundschaft mit einer einladenden Wohlfühl-Atmosphäre. Unser Team begrüsst jeden Gast wie einen alten Freund – mit einem Lächeln und authentischen Aromen.
+        </p>
+        <div class="about-features">
+          <div class="feature-card">
+            <div class="feature-icon">🫶</div>
+            <div class="feature-title">Herzlicher Service</div>
+            <div class="feature-text">Jeder Gast wird persönlich und mit echter Wärme empfangen.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🥐</div>
+            <div class="feature-title">Croffles – ein Muss</div>
+            <div class="feature-text">Süss oder salzig – unsere Croffles sind das Highlight des Hauses.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌿</div>
+            <div class="feature-title">Authentisch & Frisch</div>
+            <div class="feature-text">Rezepte aus der Ilokanischen Tradition, frisch zubereitet.</div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">✨</div>
+            <div class="feature-title">Einzigartiges Ambiente</div>
+            <div class="feature-text">Eine Atmosphäre, in der man sich sofort wohlfühlt.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-inner">
+    <p class="section-label">Was wir anbieten</p>
+    <h2 class="section-title">Unsere Spezialitäten</h2>
+    <p class="section-desc">Von aromatischem Kaffee bis zu authentischen Gerichten – für jeden Geschmack ist etwas dabei.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-img coffee">☕</div>
+        <div class="menu-card-body">
+          <div class="menu-card-category">Getränke</div>
+          <div class="menu-card-name">Kaffee & Kaffeespezialitäten</div>
+          <div class="menu-card-desc">Aromatische Kaffeevariationen, sorgfältig zubereitet – der perfekte Start in den Tag.</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img croffle">🥐</div>
+        <div class="menu-card-body">
+          <div class="menu-card-category">Signature</div>
+          <div class="menu-card-name">Croffles</div>
+          <div class="menu-card-desc">Unser berühmtes Croissant-Waffel-Hybrid in vielen Geschmacksrichtungen – süss und salzig.</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img food">🍽️</div>
+        <div class="menu-card-body">
+          <div class="menu-card-category">Speisen</div>
+          <div class="menu-card-name">Ilokanische Küche</div>
+          <div class="menu-card-desc">Authentische Gerichte aus der Ilokanischen Tradition – herzlich, würzig und unvergesslich.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-inner">
+    <div class="reviews-header">
+      <div>
+        <p class="section-label">Was unsere Gäste sagen</p>
+        <h2 class="section-title">Rezensionen</h2>
+      </div>
+      <div class="rating-big">
+        <div class="rating-number">5,0</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="rating-meta">9 Google-Bewertungen</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„I highly recommend this coffee shop. The service is outstanding, prices are fair and transparent. The owner goes above and beyond to assure visitors' satisfaction."</p>
+        <div class="review-author">Glenda Steinmann</div>
+        <div class="review-date">vor einem Jahr · Local Guide</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„The ambiance is so nice, owner is so friendly and the foods and drinks are fantastic. Croffles are a must try with a lot of different flavors!"</p>
+        <div class="review-author">Home Swiss Home</div>
+        <div class="review-date">vor einem Jahr</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Sehr freundliches Personal, man fühlt sich sofort willkommen. Das Essen schmeckt sehr gut und die Küche ist authentisch. Croffles super als Dessert!"</p>
+        <div class="review-author">Honeyleth Fe Garcia</div>
+        <div class="review-date">vor einem Jahr</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Super authentische Einrichtung. Essen, Service und Ambiente wirklich super. Nur zum Weiterempfehlen."</p>
+        <div class="review-author">Miguel Alexander Garcia</div>
+        <div class="review-date">vor einem Jahr</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Super fein und freundlich! Kann ich sehr empfehlen!"</p>
+        <div class="review-author">Sandra Denz</div>
+        <div class="review-date">vor 6 Monaten</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Croffles sind super in süsser oder salziger Variante. Mega cool und freundliches Personal!"</p>
+        <div class="review-author">Andrea Käser & Sophia Argel</div>
+        <div class="review-date">vor einem Jahr</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section id="info">
+  <div class="section-inner">
+    <p class="section-label">Besuchen Sie uns</p>
+    <h2 class="section-title">Informationen</h2>
+    <div class="info-grid">
+      <div>
+        <div class="info-block">
+          <div class="info-block-title">Öffnungszeiten</div>
+          <div class="info-row"><span class="info-day">Montag – Freitag</span><span class="info-time">09:00 – 18:00</span></div>
+          <div class="info-row"><span class="info-day">Samstag</span><span class="info-time">09:00 – 17:00</span></div>
+          <div class="info-row"><span class="info-day">Sonntag</span><span class="info-time">Geschlossen</span></div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-title">Kontakt</div>
+          <div class="info-row"><span class="info-day">Adresse</span><span class="info-time">Schweiz</span></div>
+          <div class="info-row"><span class="info-day">Preise</span><span class="info-time">Ab CHF 10 pro Person</span></div>
+        </div>
+        <div class="info-block">
+          <div class="info-block-title">Besonderes</div>
+          <p style="font-size:0.85rem; color: var(--light-text); line-height:1.8;">
+            ✔ Kleine Änderungen am Gericht möglich<br>
+            ✔ Familienfreundlich<br>
+            ✔ Authentische philippinische Küche<br>
+            ✔ Hausgemachte Croffles (süss & salzig)
+          </p>
+        </div>
+      </div>
+      <div class="info-map-placeholder">
+        <span>📍</span>
+        <span>Standort folgt</span>
+        <span style="font-size:0.72rem; opacity:0.6;">Bitte Adresse ergänzen</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Café B'stro by Cusina Ilocana</strong><br>
+  Authentische Ilokanische Küche · Schweiz<br><br>
+  <span style="font-size:0.72rem;">© 2025 Café B'stro. Alle Rechte vorbehalten.</span>
+</footer>
+
+</body>
+</html>
